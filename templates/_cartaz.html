@@ -1,0 +1,15 @@
+{% macro cartaz(missao) %}
+<article class="cartaz">
+  <div class="cartaz-topo">PROCURADO</div>
+  <h3 class="cartaz-nome">{{ missao['titulo'] }}</h3>
+  {% if missao['imagem'] %}
+  <div class="cartaz-foto">
+    <img src="{{ url_for('static', filename='img/uploads/' ~ missao['imagem']) }}" alt="{{ missao['titulo'] }}">
+  </div>
+  {% endif %}
+  <p class="cartaz-descricao">{{ missao['descricao'] }}</p>
+  <p class="cartaz-recompensa">Recompensa: <strong>{{ missao['recompensa'] }}</strong></p>
+  <p class="cartaz-assinatura">Assinado: {{ missao['autor_nome'] }}</p>
+  <a class="cartaz-link" href="{{ url_for('detalhe_missao', missao_id=missao['id']) }}">Ver cartaz</a>
+</article>
+{% endmacro %}

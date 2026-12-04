@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_cartaz.html" import cartaz with context %}
+{% block conteudo %}
+<h1 class="titulo-pergaminho">Quadro de Avisos</h1>
+{% if missoes %}
+<section class="grade-cartazes">
+  {% for m in missoes %}
+    {{ cartaz(m) }}
+  {% endfor %}
+</section>
+{% else %}
+<p class="pergaminho vazio">O quadro está vazio. Pendure a primeira missão!</p>
+{% endif %}
+{% endblock %}

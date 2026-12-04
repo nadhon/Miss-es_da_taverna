@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="pergaminho formulario largo">
+  <h1 class="titulo-pergaminho">{{ 'Editar cartaz' if missao else 'Nova missão' }}</h1>
+  <form method="post" enctype="multipart/form-data">
+    <label>Nome do alvo / título da missão
+      <input name="titulo" required maxlength="80" value="{{ valores.get('titulo', '') }}">
+    </label>
+    <label>Descrição do crime / da missão
+      <textarea name="descricao" required rows="5" maxlength="1000">{{ valores.get('descricao', '') }}</textarea>
+    </label>
+    <label>Recompensa
+      <input name="recompensa" required maxlength="60" placeholder="Ex.: 500 dólares ou 3 caixas de whisky" value="{{ valores.get('recompensa', '') }}">
+    </label>
+    <label>Arte do cartaz (png, jpg, webp até 2 MB)
+      <input type="file" name="imagem" accept="image/*">
+    </label>
+    {% if missao and missao['imagem'] %}
+      <p>Deixe o campo de imagem vazio para manter a arte atual.</p>
+    {% endif %}
+    <button class="btn-west grande" type="submit">{{ 'SALVAR' if missao else 'PENDURAR CARTAZ' }}</button>
+  </form>
+</section>
+{% endblock %}

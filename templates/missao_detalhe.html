@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}{{ missao['titulo'] }} · Missões da Taverna{% endblock %}
+{% block conteudo %}
+<section class="cartaz cartaz-grande">
+  <div class="cartaz-topo">PROCURADO</div>
+  <h1 class="cartaz-nome">{{ missao['titulo'] }}</h1>
+  {% if missao['imagem'] %}
+  <div class="cartaz-foto">
+    <img src="{{ url_for('static', filename='img/uploads/' ~ missao['imagem']) }}" alt="{{ missao['titulo'] }}">
+  </div>
+  {% endif %}
+  <p class="cartaz-descricao">{{ missao['descricao'] }}</p>
+  <p class="cartaz-recompensa">Recompensa: <strong>{{ missao['recompensa'] }}</strong></p>
+  <p class="cartaz-assinatura">Assinado por {{ missao['autor_nome'] }} em {{ missao['criado_em'].strftime('%d/%m/%Y') }}</p>
+</section>
+
+{% if missao['autor_id'] == session.get('usuario_id') %}
+<div class="acoes">
+  <a class="btn-west" href="{{ url_for('editar_missao', missao_id=missao['id']) }}">Editar</a>
+  <form method="post" action="{{ url_for('excluir_missao', missao_id=missao['id']) }}"
+        onsubmit="return confirm('Rasgar este cartaz do quadro?');">
+    <button class="btn-west perigo" type="submit">Excluir</button>
+  </form>
+</div>
+{% endif %}
+
+<p style="text-align:center"><a href="{{ url_for('quadro') }}">← Voltar ao quadro</a></p>
+{% endblock %}

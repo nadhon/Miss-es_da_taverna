@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Missões da Taverna{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-west.css') }}">
+</head>
+<body>
+<header class="topo">
+  <a href="{{ url_for('index') }}" class="placa-madeira">Missões da Taverna</a>
+  {% if session.get('usuario_id') %}
+  <nav>
+    <span>Aventureiro: <strong>{{ session.get('usuario_nome') }}</strong></span>
+    <a class="btn-west pequeno" href="{{ url_for('quadro') }}">Quadro</a>
+    <a class="btn-west pequeno" href="{{ url_for('nova_missao') }}">Nova missão</a>
+    <a class="btn-west pequeno" href="{{ url_for('sair') }}">Sair</a>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% for categoria, texto in mensagens %}
+      <div class="aviso {{ categoria }}">{{ texto }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block conteudo %}{% endblock %}
+</main>
+</body>
+</html>
